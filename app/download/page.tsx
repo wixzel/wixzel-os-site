@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../chrome";
-import { RELEASE, RELEASES, available, downloads, sumUrlOf, urlOf, type Download } from "../downloads";
+import { RELEASE, RELEASES, available, downloads, sumUrlOf, type Download } from "../downloads";
+import { DownloadButton } from "../download-button";
 import { Copy } from "./copy";
 
 const title = "Download Wixzel OS: PCs, ARM PCs and Raspberry Pi 5";
@@ -36,27 +37,6 @@ function Pill({ hardware, children }: { hardware: boolean; children: React.React
 }
 
 const Badge = ({ d }: { d: Download }) => <Pill hardware={d.ready}>{d.status}</Pill>;
-
-function DownloadButton({ d }: { d: Download }) {
-  if (!available(d)) {
-    return (
-      <span
-        aria-disabled
-        className="inline-flex cursor-not-allowed self-start rounded-sm bg-bg-muted px-4 py-2.5 text-sm font-semibold text-fg-subtle"
-      >
-        {d.ready ? "Not released yet" : "Coming soon"}
-      </span>
-    );
-  }
-  return (
-    <a
-      href={urlOf(d)}
-      className="inline-flex self-start rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
-    >
-      Download{d.size ? ` · ${d.size}` : ""}
-    </a>
-  );
-}
 
 function Checksum({ d }: { d: Download }) {
   if (!d.ready) return null;

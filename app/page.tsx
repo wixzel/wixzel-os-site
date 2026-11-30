@@ -1,7 +1,8 @@
 import Gallery from "./gallery";
 import { Shot } from "./shot";
 import { SiteFooter, SiteHeader } from "./chrome";
-import { GITHUB } from "./downloads";
+import { GITHUB, downloads } from "./downloads";
+import { DownloadButton } from "./download-button";
 
 
 function Status({ ready }: { ready: boolean }) {
@@ -50,29 +51,25 @@ const features = [
   },
 ];
 
+// The home page's words for each download (downloads.ts has the files and
+// whether each is ready); `guide` is the install section on /download.
 const devices = [
   {
-    id: "install-pc",
-    name: "PCs and laptops",
+    id: "pc",
+    guide: "install-pc",
     body: "Intel and AMD machines. Write the installer to a USB stick, start from it and answer a few questions.",
-    status: "Installer in progress",
-    hardware: false,
   },
   {
-    id: "install-pc",
-    name: "ARM PCs",
+    id: "arm",
+    guide: "install-pc",
     body: "64-bit ARM computers, installed the same way.",
-    status: "Installer in progress",
-    hardware: false,
   },
   {
     id: "raspberry-pi-5",
-    name: "Raspberry Pi 5",
+    guide: "raspberry-pi-5",
     body: "Flash the image to an SD card with Raspberry Pi Imager and start the Pi. The welcome setup takes it from there.",
-    status: "Image ready",
-    hardware: true,
   },
-];
+].map((c) => ({ ...c, d: downloads.find((d) => d.id === c.id)! }));
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -215,24 +212,27 @@ export default function Home() {
               ready. Expect rough edges.
             </p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
-              {devices.map((d) => (
-                <div key={d.name} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
+              {devices.map(({ id, guide, body, d }) => (
+                <div key={id} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
                   <span
                     className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      d.hardware ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
+                      d.ready ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
                     }`}
                   >
-                    <span className={`size-1.5 rounded-full ${d.hardware ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
+                    <span className={`size-1.5 rounded-full ${d.ready ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
                     {d.status}
                   </span>
                   <h3 className="text-lg font-bold tracking-[-0.01em]">{d.name}</h3>
-                  <p className="text-[15px] leading-6 text-fg-muted">{d.body}</p>
-                  <a
-                    href={`/download#${d.id}`}
-                    className="mt-auto inline-flex self-start rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
-                  >
-                    Download and install
-                  </a>
+                  <p className="text-[15px] leading-6 text-fg-muted">{body}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+                    <DownloadButton d={d} />
+                    <a
+                      href={`/download#${guide}`}
+                      className="text-sm font-semibold text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+                    >
+                      How to install &rarr;
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
