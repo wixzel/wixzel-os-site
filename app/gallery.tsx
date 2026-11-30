@@ -3,14 +3,12 @@
 import { useState } from "react";
 
 const screens = [
-  { id: "desktop", label: "Desktop", alt: "The Wixzel OS desktop with widgets, icons and the dock" },
+  { id: "desktop", label: "Desktop", alt: "The Wixzel OS desktop with the Store and Files open" },
   { id: "home", label: "Home", alt: "Home, with every app, agents and Make something" },
-  { id: "ask-bar", label: "Ask", alt: "The Ask bar open over the desktop" },
-  { id: "files", label: "Files", alt: "Files showing a folder of wallpapers" },
-  { id: "settings-appearance", label: "Appearance", alt: "Settings open on Appearance" },
-  { id: "settings-main", label: "Settings", alt: "Settings open on Display" },
+  { id: "ask", label: "Ask", alt: "The Ask bar open over the desktop" },
   { id: "store", label: "Store", alt: "The Store's Discover page" },
-  { id: "terminal-and-files", label: "Terminal", alt: "A terminal and Files side by side" },
+  { id: "files", label: "Files", alt: "Files with Settings open on Appearance" },
+  { id: "terminal", label: "Terminal", alt: "A terminal and Files side by side" },
 ];
 
 type Theme = "light" | "dark";
@@ -56,7 +54,7 @@ export default function Gallery() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={`${theme}-${screen.id}`}
-          src={`/shots/pi/${theme}/${screen.id}.jpg`}
+          src={`/shots/site/${theme}/${screen.id}.jpg`}
           alt={`${screen.alt}, ${theme} theme`}
           width={2048}
           height={1152}
@@ -64,7 +62,7 @@ export default function Gallery() {
         />
       </div>
       {/* Warm the cache for the other theme of this screen. */}
-      <link rel="prefetch" href={`/shots/pi/${theme === "light" ? "dark" : "light"}/${screen.id}.jpg`} />
+      <link rel="prefetch" href={`/shots/site/${theme === "light" ? "dark" : "light"}/${screen.id}.jpg`} />
     </div>
   );
 }

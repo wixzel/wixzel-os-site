@@ -138,7 +138,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-14 sm:mt-16">
-            <Shot src="/shots/light-desktop.jpg" alt="The Wixzel OS desktop with Files and Settings open above the dock" priority />
+            <Shot src="/shots/site/light/files.jpg" alt="The Wixzel OS desktop with Files and Settings open above the dock" priority />
           </div>
         </section>
 
@@ -151,7 +151,7 @@ export default function Home() {
               job and let it do it for you.
             </p>
           </div>
-          <Shot src="/shots/pi/ask-bar-close.jpg" alt="The Ask bar open over the Wixzel OS desktop" />
+          <Shot src="/shots/site/light/ask.jpg" alt="The Ask bar open over the Wixzel OS desktop" />
         </section>
 
         {/* Agents */}
@@ -182,9 +182,9 @@ export default function Home() {
         {/* Gallery */}
         <section className="mx-auto max-w-6xl px-4 pt-28 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">Running today, light or dark.</h2>
+            <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">Light or dark, every screen.</h2>
             <p className="mt-4 text-lg leading-7 text-fg-muted">
-              Real screenshots from the developer preview on a Raspberry Pi 5. Switch screens, or flip the
+              Desktop, Home, Store, Files and the rest, all in one design. Switch screens, or flip the
               theme.
             </p>
           </div>
@@ -245,7 +245,7 @@ export default function Home() {
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-fg-muted sm:px-6">
-          <p>The top, approval and agents screens are Wixzel OS designs. The rest are screenshots from the preview on a Raspberry Pi 5.</p>
+          <p>Screens shown are Wixzel OS designs, based on the preview running on a Raspberry Pi 5.</p>
           <div className="flex gap-5">
             <a href={GITHUB} className="hover:text-fg">GitHub</a>
             <a href="https://wixzel.com" className="hover:text-fg">Wixzel</a>
