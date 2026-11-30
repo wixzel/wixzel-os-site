@@ -3,7 +3,7 @@
 The landing page for [Wixzel OS](https://github.com/wixzel/wixzel-os), served at **os.wixzel.com**.
 
 - Next.js (App Router), exported as static files (`output: "export"`).
-- Styled with the Wixzel OS design tokens from `wixzel-os/design/tokens.json` (see `app/globals.css`), with Manrope and JetBrains Mono.
+- Light theme only. Styled with the Wixzel OS design tokens from `wixzel-os/design/tokens.json` (see `app/globals.css`), with Manrope and JetBrains Mono.
 - Hosted on Cloudflare Pages.
 
 ## Develop
