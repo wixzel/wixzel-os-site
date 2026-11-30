@@ -52,25 +52,25 @@ const features = [
 
 const devices = [
   {
+    id: "install-pc",
+    name: "PCs and laptops",
+    body: "Intel and AMD machines. Write the installer to a USB stick, start from it and answer a few questions.",
+    status: "Installer in progress",
+    hardware: false,
+  },
+  {
+    id: "install-pc",
+    name: "ARM PCs",
+    body: "64-bit ARM computers, installed the same way. So far Wixzel has run on ARM in a virtual machine.",
+    status: "Installer in progress",
+    hardware: false,
+  },
+  {
     id: "raspberry-pi-5",
     name: "Raspberry Pi 5",
     body: "Flash the image to an SD card with Raspberry Pi Imager and start the Pi. The welcome setup takes it from there.",
     status: "Runs on a Pi 5",
     hardware: true,
-  },
-  {
-    id: "pc",
-    name: "PCs and laptops",
-    body: "Intel and AMD machines. Write the image to a USB stick and start from it; your PC's own disk stays as it is.",
-    status: "Tested on one laptop",
-    hardware: true,
-  },
-  {
-    id: "arm",
-    name: "ARM",
-    body: "64-bit ARM computers. For now a virtual machine disk, tested on an Apple silicon Mac; a stick image comes next.",
-    status: "Virtual machine only",
-    hardware: false,
   },
 ];
 

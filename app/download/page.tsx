@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../chrome";
-import { RELEASE, RELEASES, downloads, sumUrlOf, urlOf, type Download } from "../downloads";
+import { RELEASE, RELEASES, available, downloads, sumUrlOf, urlOf, type Download } from "../downloads";
 import { Copy } from "./copy";
 
-const title = "Download Wixzel OS: Raspberry Pi 5, PCs and ARM";
+const title = "Download Wixzel OS: PCs, ARM PCs and Raspberry Pi 5";
 const description =
-  "Download the Wixzel OS developer preview for the Raspberry Pi 5, x86-64 PCs and laptops, and arm64 virtual machines, with step-by-step install instructions.";
+  "Download the Wixzel OS developer preview: an installer for x86-64 and ARM PCs, and an SD card image for the Raspberry Pi 5, with step-by-step instructions.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -16,31 +16,35 @@ export const metadata: Metadata = {
 };
 
 const byId = (id: string) => downloads.find((d) => d.id === id)!;
-const pi = byId("raspberry-pi-5");
 const pc = byId("pc");
 const arm = byId("arm");
+const pi = byId("raspberry-pi-5");
 
-function Badge({ d }: { d: Download }) {
+const mono = "font-mono text-[13px] text-fg";
+
+function Pill({ hardware, children }: { hardware: boolean; children: React.ReactNode }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        d.onHardware ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
+        hardware ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
       }`}
     >
-      <span className={`size-1.5 rounded-full ${d.onHardware ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
-      {d.tested}
+      <span className={`size-1.5 rounded-full ${hardware ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
+      {children}
     </span>
   );
 }
 
+const Badge = ({ d }: { d: Download }) => <Pill hardware={d.onHardware}>{d.status}</Pill>;
+
 function DownloadButton({ d }: { d: Download }) {
-  if (!RELEASE.published) {
+  if (!available(d)) {
     return (
       <span
         aria-disabled
         className="inline-flex cursor-not-allowed self-start rounded-sm bg-bg-muted px-4 py-2.5 text-sm font-semibold text-fg-subtle"
       >
-        Not released yet
+        {d.ready ? "Not released yet" : "Coming soon"}
       </span>
     );
   }
@@ -55,6 +59,7 @@ function DownloadButton({ d }: { d: Download }) {
 }
 
 function Checksum({ d }: { d: Download }) {
+  if (!d.ready) return null;
   if (d.sha256) {
     return (
       <div className="flex items-start gap-2">
@@ -66,7 +71,7 @@ function Checksum({ d }: { d: Download }) {
   return (
     <p className="text-xs leading-5 text-fg-subtle">
       SHA-256:{" "}
-      {RELEASE.published ? (
+      {available(d) ? (
         <a href={sumUrlOf(d)} className="underline underline-offset-2 hover:text-fg">
           {d.file}.sha256
         </a>
@@ -134,30 +139,35 @@ function Need({ items }: { items: string[] }) {
   );
 }
 
-function CheckStep({ d }: { d: Download }) {
+function CheckCommands({ file }: { file: string }) {
   return (
-    <Step n={1} title="Download and check the file">
-      <p>
-        Download <code className="font-mono text-[13px] text-fg">{d.file}</code> and its{" "}
-        <code className="font-mono text-[13px] text-fg">.sha256</code> file into the same folder, then check that
-        the download is complete and unchanged. On macOS or Linux:
-      </p>
-      <Code>{`shasum -a 256 -c ${d.file}.sha256`}</Code>
+    <>
+      <Code>{`shasum -a 256 -c ${file}.sha256`}</Code>
       <p className="mt-3">
         It should print <strong>OK</strong>. On Windows, run this in PowerShell and compare the result with the
-        checksum above:
+        checksum on this page:
       </p>
-      <Code>{`Get-FileHash ${d.file} -Algorithm SHA256`}</Code>
-    </Step>
+      <Code>{`Get-FileHash ${file} -Algorithm SHA256`}</Code>
+    </>
   );
 }
 
-function Section({ d, title, children }: { d: Download; title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  badge,
+  children,
+}: {
+  id: string;
+  title: string;
+  badge: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <section id={d.id} className="scroll-mt-20 border-t border-border pt-14">
+    <section id={id} className="scroll-mt-20 border-t border-border pt-14">
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-2xl font-bold tracking-[-0.02em]">{title}</h3>
-        <Badge d={d} />
+        {badge}
       </div>
       {children}
     </section>
@@ -180,8 +190,9 @@ export default function DownloadPage() {
               Download Wixzel OS
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-7 text-pretty text-fg-muted">
-              Write the image to a USB stick or SD card and start your computer from it. On a PC, Wixzel runs from
-              the stick and leaves the internal disk as it is. This is an early preview: expect rough edges.
+              On a PC: download the installer, write it to a USB stick, start from it and answer a few questions.
+              On a Raspberry Pi 5: write the image to an SD card and start the Pi. This is an early preview: expect
+              rough edges.
             </p>
           </div>
 
@@ -189,9 +200,9 @@ export default function DownloadPage() {
             <div className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-border-strong px-4 py-3 text-[15px] leading-6">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle" />
               <p>
-                <strong>{RELEASE.tag} isn&rsquo;t published yet.</strong>{" "}
+                <strong>{RELEASE.tag} isn&rsquo;t published yet, and the PC installer is still being built.</strong>{" "}
                 <span className="text-fg-muted">
-                  The download buttons switch on when it is. Releases appear on{" "}
+                  The download buttons switch on when each file is ready. Releases appear on{" "}
                   <a href={RELEASES} className="text-fg underline underline-offset-2">
                     GitHub
                   </a>
@@ -216,7 +227,10 @@ export default function DownloadPage() {
                 <div className="mt-auto flex flex-col gap-3 pt-2">
                   <div className="flex flex-wrap items-center gap-3">
                     <DownloadButton d={d} />
-                    <a href={`#${d.id}`} className="text-sm font-semibold text-fg-muted hover:text-fg">
+                    <a
+                      href={d.id === pi.id ? `#${pi.id}` : "#install-pc"}
+                      className="text-sm font-semibold text-fg-muted hover:text-fg"
+                    >
                       How to install ↓
                     </a>
                   </div>
@@ -228,8 +242,88 @@ export default function DownloadPage() {
         </section>
 
         <div className="flex flex-col gap-14 py-20">
+          {/* PCs: one flow for x86-64 and ARM */}
+          <Section
+            id="install-pc"
+            title="Install on a PC or laptop"
+            badge={<Pill hardware={false}>Installer in progress</Pill>}
+          >
+            <Note>
+              The installer is being built. These steps show how installing will work, and they&rsquo;ll be checked
+              against the real installer before it&rsquo;s released. Wixzel itself already starts on a Surface
+              Laptop 2 (x86-64) and in an ARM virtual machine.
+            </Note>
+            <Need
+              items={[
+                "A 64-bit PC or laptop with UEFI: Intel or AMD (x86-64), or ARM (arm64)",
+                "A USB stick. Everything on it is erased",
+                "A disk for Wixzel. Installing erases the disk you pick, so back it up first",
+                "balenaEtcher, Rufus (Windows) or Caligula (Linux)",
+                "If the PC has Windows with BitLocker: its recovery key",
+                "A wired keyboard and mouse, in case the built-in ones don't work yet",
+              ]}
+            />
+            <Steps>
+              <Step n={1} title="Download the installer and check it">
+                <p>
+                  Pick the installer for your PC: <code className={mono}>{pc.file}</code> for Intel and AMD, or{" "}
+                  <code className={mono}>{arm.file}</code> for ARM (for example Snapdragon). Download it and its{" "}
+                  <code className={mono}>.sha256</code> file into the same folder, then check the download is
+                  complete and unchanged. On macOS or Linux:
+                </p>
+                <CheckCommands file={pc.file} />
+              </Step>
+              <Step n={2} title="Write it to a USB stick">
+                <p>
+                  Open <a href="https://etcher.balena.io">balenaEtcher</a>, choose <strong>Flash from file</strong>,
+                  pick the ISO, then the stick, then <strong>Flash</strong>. On Windows you can use{" "}
+                  <a href="https://rufus.ie">Rufus</a> instead, and on Linux{" "}
+                  <a href="https://github.com/ifd3f/caligula">Caligula</a> or <code className={mono}>dd</code> (with{" "}
+                  <code className={mono}>/dev/sdX</code> as the stick; check it first):
+                </p>
+                <Code>{`sudo dd if=${pc.file} of=/dev/sdX bs=4M conv=fsync status=progress`}</Code>
+              </Step>
+              <Step n={3} title="Turn Secure Boot off">
+                <p>
+                  Open the PC&rsquo;s firmware settings (often F2, F10 or Del while it starts; on a Surface, hold{" "}
+                  <strong>Volume up</strong> while you press Power) and set Secure Boot to off.
+                </p>
+                <Note warn>
+                  <p className="font-bold text-fg">
+                    If the PC has Windows, turn Secure Boot off. Don&rsquo;t change its certificates.
+                  </p>
+                  <p className="mt-1 text-fg-muted">
+                    On PCs that had Windows&rsquo; 2026 boot manager update, switching Secure Boot to another set of
+                    certificates (for example &ldquo;Microsoft and 3rd party CA&rdquo;) can stop Windows from
+                    starting. With Secure Boot off, Windows asks for your BitLocker recovery key the next time it
+                    starts, so have it at hand.
+                  </p>
+                </Note>
+              </Step>
+              <Step n={4} title="Start the PC from the stick">
+                <p>
+                  Plug in the stick and turn the PC on while pressing its boot menu key, then pick the USB stick.
+                  The key is often F12, F11, F10, F9 or Esc. On a Surface, hold <strong>Volume down</strong> while
+                  you press Power.
+                </p>
+              </Step>
+              <Step n={5} title="Install">
+                <p>
+                  Answer a few questions, such as your language, keyboard and the disk to install on. The installer
+                  erases that disk and installs Wixzel on it.
+                </p>
+              </Step>
+              <Step n={6} title="Restart into Wixzel">
+                <p>
+                  Take out the stick and restart. Wixzel starts from the disk, and the welcome setup takes it from
+                  there.
+                </p>
+              </Step>
+            </Steps>
+          </Section>
+
           {/* Raspberry Pi 5 */}
-          <Section d={pi} title="Install on a Raspberry Pi 5">
+          <Section id={pi.id} title="Install on a Raspberry Pi 5" badge={<Badge d={pi} />}>
             <Need
               items={[
                 "A Raspberry Pi 5 and its power supply",
@@ -240,17 +334,23 @@ export default function DownloadPage() {
               ]}
             />
             <Steps>
-              <CheckStep d={pi} />
+              <Step n={1} title="Download the image and check it">
+                <p>
+                  Download <code className={mono}>{pi.file}</code> and its <code className={mono}>.sha256</code>{" "}
+                  file into the same folder, then check the download is complete and unchanged. On macOS or Linux:
+                </p>
+                <CheckCommands file={pi.file} />
+              </Step>
               <Step n={2} title="Write it to the SD card">
                 <p>
                   Open <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>. Choose{" "}
                   <strong>Raspberry Pi 5</strong> as the device, then <strong>Choose OS → Use custom</strong> and
-                  pick the <code className="font-mono text-[13px] text-fg">.img.xz</code> file (no need to unpack
-                  it). Choose your SD card and write.
+                  pick the <code className={mono}>.img.xz</code> file (no need to unpack it). Choose your SD card and
+                  write.
                 </p>
                 <p className="mt-2">
                   When Imager offers <strong>OS customisation</strong>, choose <strong>No</strong>: it&rsquo;s for
-                  Raspberry Pi OS. Wixzel sets itself up on first boot.
+                  Raspberry Pi OS. Wixzel sets itself up on first start.
                 </p>
               </Step>
               <Step n={3} title="Start the Pi">
@@ -262,124 +362,23 @@ export default function DownloadPage() {
               <Step n={4} title="Set it up">
                 <p>
                   The welcome setup asks for your language and keyboard, Wi-Fi and your account, then opens the
-                  desktop.
+                  desktop. The first time, shut down from the system rather than pulling the power.
                 </p>
               </Step>
             </Steps>
           </Section>
 
-          {/* PCs */}
-          <Section d={pc} title="Install on a PC or laptop">
-            <Need
-              items={[
-                "A 64-bit Intel or AMD PC or laptop with UEFI",
-                "A USB stick of 16 GB or more. Everything on it is erased",
-                "A USB keyboard and mouse, in case the built-in ones don't work yet",
-                "balenaEtcher, or dd on Linux",
-                "If the PC has Windows with BitLocker: its recovery key",
-              ]}
-            />
-            <Steps>
-              <CheckStep d={pc} />
-              <Step n={2} title="Write it to the USB stick">
-                <p>
-                  Open <a href="https://etcher.balena.io">balenaEtcher</a>, choose <strong>Flash from file</strong>{" "}
-                  and pick the <code className="font-mono text-[13px] text-fg">.img.xz</code> file, then the stick,
-                  then <strong>Flash</strong>. Or on Linux, with <code className="font-mono text-[13px] text-fg">/dev/sdX</code>{" "}
-                  as the stick (check it first: everything on it is erased):
-                </p>
-                <Code>{`xz -dc ${pc.file} | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress`}</Code>
-              </Step>
-              <Step n={3} title="Before you start from the stick: Secure Boot">
-                <p>
-                  Wixzel starts through a boot loader signed with Microsoft&rsquo;s third-party certificate. Many PCs
-                  accept it as they are, so try the stick first without changing anything.
-                </p>
-                <Note warn>
-                  <p className="font-bold text-fg">If the PC has Windows, don&rsquo;t change which certificates Secure Boot allows.</p>
-                  <p className="mt-1 text-fg-muted">
-                    On PCs that had Windows&rsquo; 2026 boot manager update, changing the Secure Boot setting (for
-                    example to &ldquo;Microsoft and 3rd party CA&rdquo;) can stop Windows from starting. If the
-                    stick won&rsquo;t start with Secure Boot on, turn Secure Boot <strong>off</strong> instead, and
-                    have your BitLocker recovery key at hand: Windows asks for it the next time it starts.
-                  </p>
-                </Note>
-              </Step>
-              <Step n={4} title="Start the PC from the stick">
-                <p>
-                  Plug in the stick and turn the PC on while pressing its boot menu key, then pick the USB stick.
-                  The key is often F12, F11, F10, F9 or Esc. On a Surface, hold <strong>Volume down</strong> while
-                  you press Power.
-                </p>
-              </Step>
-              <Step n={5} title="Set it up, then shut down properly">
-                <p>
-                  The welcome setup asks for your language and keyboard, Wi-Fi and your account, then opens the
-                  desktop. After the first start, shut down from the system rather than holding the power button:
-                  a power cut soon after the first start can lose its settings.
-                </p>
-              </Step>
-              <Step n={6} title="Going back to Windows">
-                <p>
-                  Shut down and take the stick out. On its first start the stick adds a &ldquo;Fedora&rdquo; entry
-                  to the PC&rsquo;s boot list and puts it first, so the PC may stop there. Open the PC&rsquo;s firmware
-                  settings (on a Surface, hold <strong>Volume up</strong> while you press Power) and move{" "}
-                  <strong>Windows Boot Manager</strong> back to the top. We&rsquo;re removing this step from the
-                  image.
-                </p>
-              </Step>
-            </Steps>
-          </Section>
-
-          {/* ARM */}
-          <Section d={arm} title="Run on ARM, in a virtual machine">
-            <p className="mt-4 max-w-3xl text-[15px] leading-6 text-fg-muted">
-              There&rsquo;s no image to start an ARM PC from a stick yet. This disk runs Wixzel in a virtual machine,
-              which is how it has been tested, on a MacBook Air M2. The desktop draws without graphics acceleration
-              there, so it&rsquo;s slow.
-            </p>
-            <Need
-              items={[
-                "A Mac with Apple silicon (or an arm64 Linux PC with QEMU)",
-                "About 3 GB of free memory and 15 GB of disk",
-                "QEMU, from Homebrew on a Mac",
-              ]}
-            />
-            <Steps>
-              <CheckStep d={arm} />
-              <Step n={2} title="Install QEMU and get the start script">
-                <p>The script starts the disk in a window at your screen&rsquo;s resolution.</p>
-                <Code>{"brew install qemu"}</Code>
-                <Code>{`curl -LO https://raw.githubusercontent.com/wixzel/wixzel-os/${RELEASE.tag}/dev/mac-vm.sh`}</Code>
-              </Step>
-              <Step n={3} title="Start it">
-                <Code>{`sh mac-vm.sh ${arm.file}`}</Code>
-                <p className="mt-3">
-                  Set <code className="font-mono text-[13px] text-fg">WX_MEM=2048</code> in front of the command on
-                  a Mac with 8 GB if other things are running.
-                </p>
-              </Step>
-              <Step n={4} title="Set it up, then shut down properly">
-                <p>
-                  The welcome setup asks for your language and keyboard and your account, then opens the desktop.
-                  Shut it down from the system, not by closing the window, the first time.
-                </p>
-              </Step>
-            </Steps>
-          </Section>
-
-          {/* Known issues */}
+          {/* Good to know */}
           <section className="border-t border-border pt-14">
             <h3 className="text-2xl font-bold tracking-[-0.02em]">Good to know</h3>
             <ul className="mt-6 grid max-w-3xl gap-3 text-[15px] leading-6 text-fg-muted">
-              <li>Nothing installs to a PC&rsquo;s internal disk yet. Wixzel runs from the stick.</li>
               <li>
-                On PCs the firmware&rsquo;s boot menu still says &ldquo;Fedora&rdquo;, the Linux system Wixzel is built
-                on. Our own name there comes later.
+                Wixzel is built on Fedora Linux, so some boot screens may still say &ldquo;Fedora&rdquo;. Our own name
+                there comes later.
               </li>
               <li>
-                On some laptops, built-in keyboards, touchpads and touch screens may not work yet. Keep a USB keyboard
-                and mouse at hand.
+                On some laptops, built-in keyboards, touchpads and touch screens may not work yet. Keep a wired
+                keyboard and mouse at hand.
               </li>
               <li>
                 Questions and bugs:{" "}
