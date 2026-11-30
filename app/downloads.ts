@@ -4,7 +4,7 @@
  * installer ISOs are on Cloudflare R2, served at /dl/ by
  * functions/dl/[[path]].ts: the x86-64 one is over GitHub's 2 GiB limit.
  *
- * v0.1.0-preview.1 is published (a pre-release with the Pi image only). For
+ * v0.1.0-preview.2 is published (a pre-release; the ISOs are on R2 but not listed). For
  * a new release: set `tag`, and fill in each file's `sha256` and `size` from
  * the release's `.sha256` files. `published: false` switches every download
  * button off and shows a "not published yet" notice.
@@ -15,7 +15,7 @@
  * installed on real hardware.
  */
 export const RELEASE = {
-  tag: "v0.1.0-preview.1",
+  tag: "v0.1.0-preview.2",
   published: true,
 };
 
@@ -73,7 +73,7 @@ export const downloads: Download[] = [
     kind: "SD card image",
     host: "github",
     size: "588 MB",
-    sha256: "974fa9997c2b70210af59eb0a2029dda8625bd7a589417a5fefb88c9da070742",
+    sha256: "8395a411a69fc46c55141bd78802af020a86f848ac4fdae5d4203f14d40df088",
     ready: true,
     status: "Image ready",
   },
