@@ -35,7 +35,7 @@ function Pill({ hardware, children }: { hardware: boolean; children: React.React
   );
 }
 
-const Badge = ({ d }: { d: Download }) => <Pill hardware={d.onHardware}>{d.status}</Pill>;
+const Badge = ({ d }: { d: Download }) => <Pill hardware={d.ready}>{d.status}</Pill>;
 
 function DownloadButton({ d }: { d: Download }) {
   if (!available(d)) {
@@ -251,8 +251,7 @@ export default function DownloadPage() {
           >
             <Note>
               The installer is being built. These steps show how installing will work, and they&rsquo;ll be checked
-              against the real installer before it&rsquo;s released. Wixzel OS itself already starts on a Surface
-              Laptop 2 (x86-64) and in an ARM virtual machine.
+              against the real installer before it&rsquo;s released.
             </Note>
             <Need
               items={[
@@ -287,8 +286,8 @@ export default function DownloadPage() {
               </Step>
               <Step n={3} title="Turn Secure Boot off">
                 <p>
-                  Open the PC&rsquo;s firmware settings (often F2, F10 or Del while it starts; on a Surface, hold{" "}
-                  <strong>Volume up</strong> while you press Power) and set Secure Boot to off.
+                  Open the PC&rsquo;s firmware settings (usually F2, F10 or Del while it starts; check your PC
+                  maker&rsquo;s instructions if those don&rsquo;t work) and set Secure Boot to off.
                 </p>
                 <Note warn>
                   <p className="font-bold text-fg">
@@ -305,8 +304,8 @@ export default function DownloadPage() {
               <Step n={4} title="Start from the stick">
                 <p>
                   Plug in the stick and turn the PC on while pressing its boot menu key, then pick the USB stick.
-                  The key is often F12, F11, F10, F9 or Esc. On a Surface, hold <strong>Volume down</strong> while
-                  you press Power.
+                  The key is usually F12 or Esc (sometimes F11, F10 or F9); your PC
+                  maker&rsquo;s instructions have the right one.
                 </p>
                 <p className="mt-2">
                   The stick starts Wixzel OS itself. Its first page offers <strong>Try Wixzel OS</strong>, which runs

@@ -61,7 +61,7 @@ const devices = [
   {
     id: "install-pc",
     name: "ARM PCs",
-    body: "64-bit ARM computers, installed the same way. So far Wixzel OS has run on ARM in a virtual machine.",
+    body: "64-bit ARM computers, installed the same way.",
     status: "Installer in progress",
     hardware: false,
   },
@@ -69,7 +69,7 @@ const devices = [
     id: "raspberry-pi-5",
     name: "Raspberry Pi 5",
     body: "Flash the image to an SD card with Raspberry Pi Imager and start the Pi. The welcome setup takes it from there.",
-    status: "Runs on a Pi 5",
+    status: "Image ready",
     hardware: true,
   },
 ];
@@ -211,8 +211,8 @@ export default function Home() {
           <div className="rounded-xl border border-border bg-bg-subtle p-6 sm:p-10">
             <h2 className="text-3xl font-bold tracking-[-0.025em]">Try the developer preview</h2>
             <p className="mt-3 max-w-2xl text-fg-muted">
-              Wixzel OS is for PCs, laptops and the Raspberry Pi. Each device is marked with where it has
-              actually been tested. Expect rough edges.
+              Wixzel OS is for PCs, laptops and the Raspberry Pi. Each device is marked with what&rsquo;s
+              ready. Expect rough edges.
             </p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {devices.map((d) => (
@@ -240,7 +240,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SiteFooter note="Screens shown are Wixzel OS designs, based on the preview running on a Raspberry Pi 5." />
+      <SiteFooter note="Screens shown are Wixzel OS designs, based on the developer preview." />
     </div>
   );
 }

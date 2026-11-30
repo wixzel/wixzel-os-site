@@ -36,10 +36,8 @@ export type Download = {
   sha256?: string;
   /** The file exists (or will be in RELEASE). false: still being built. */
   ready: boolean;
-  /** Where it has actually run, honestly. */
+  /** What's ready, in general terms (no named test devices). */
   status: string;
-  /** true: proven on real hardware. */
-  onHardware: boolean;
 };
 
 const file = (stem: string, ext: string) => `${stem}-${RELEASE.tag}.${ext}`;
@@ -53,7 +51,6 @@ export const downloads: Download[] = [
     kind: "Installer ISO",
     ready: false,
     status: "Installer in progress",
-    onHardware: false,
   },
   {
     id: "arm",
@@ -63,7 +60,6 @@ export const downloads: Download[] = [
     kind: "Installer ISO",
     ready: false,
     status: "Installer in progress",
-    onHardware: false,
   },
   {
     id: "raspberry-pi-5",
@@ -72,8 +68,7 @@ export const downloads: Download[] = [
     file: file("wixzel-os-rpi5", "img.xz"),
     kind: "SD card image",
     ready: true,
-    status: "Runs on a Raspberry Pi 5",
-    onHardware: true,
+    status: "Image ready",
   },
 ];
 
