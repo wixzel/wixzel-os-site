@@ -138,7 +138,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-14 sm:mt-16">
-            <Shot src="/shots/pi/light/store.jpg" alt="Wixzel OS running on a Raspberry Pi 5, with the Store open on the desktop" priority />
+            <Shot src="/shots/light-desktop.jpg" alt="The Wixzel OS desktop with Files and Settings open above the dock" priority />
           </div>
         </section>
 
@@ -245,7 +245,7 @@ export default function Home() {
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-fg-muted sm:px-6">
-          <p>Screenshots are from the preview on a Raspberry Pi 5. The approval and agents screens are designs for what&rsquo;s coming.</p>
+          <p>The top, approval and agents screens are Wixzel OS designs. The rest are screenshots from the preview on a Raspberry Pi 5.</p>
           <div className="flex gap-5">
             <a href={GITHUB} className="hover:text-fg">GitHub</a>
             <a href="https://wixzel.com" className="hover:text-fg">Wixzel</a>
