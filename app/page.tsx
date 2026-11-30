@@ -68,9 +68,37 @@ const devices = [
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "Wixzel OS",
+      url: "https://os.wixzel.com",
+      description:
+        "A beautifully designed, AI-native operating system with its own desktop and apps, local voice, and AI agents that ask before they act.",
+      applicationCategory: "OperatingSystem",
+      operatingSystem: "Raspberry Pi 5, x86-64, ARM64",
+      softwareVersion: "Developer preview",
+      image: "https://os.wixzel.com/og.jpg",
+      screenshot: "https://os.wixzel.com/shots/site/light/desktop.jpg",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      codeRepository: GITHUB,
+      author: { "@id": "https://wixzel.com/#org" },
+    },
+    { "@type": "Organization", "@id": "https://wixzel.com/#org", name: "Wixzel", url: "https://wixzel.com", logo: "https://os.wixzel.com/brand/wixzel-mark.svg" },
+    { "@type": "WebSite", name: "Wixzel OS", url: "https://os.wixzel.com" },
+  ],
+};
+
 export default function Home() {
   return (
     <div id="top" className="min-h-dvh">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="sticky top-0 z-10 border-b border-border bg-[var(--frost-veil)] backdrop-blur-md">
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight">
