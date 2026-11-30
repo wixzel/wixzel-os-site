@@ -66,6 +66,24 @@ const features = [
   },
 ];
 
+const devices = [
+  {
+    name: "Raspberry Pi 5",
+    body: "Download the image, flash it with Raspberry Pi Imager and boot. The welcome setup takes it from there.",
+    ready: true,
+  },
+  {
+    name: "PCs and laptops",
+    body: "Intel and AMD machines. The image already builds; it ships once it's tested on real hardware.",
+    ready: false,
+  },
+  {
+    name: "ARM PCs",
+    body: "Other 64-bit ARM computers. The image builds today and is waiting on hardware tests.",
+    ready: false,
+  },
+];
+
 export default function Home() {
   return (
     <div id="top" className="min-h-dvh">
@@ -95,21 +113,21 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-5 inline-flex rounded-full border border-border px-3 py-1 text-xs font-semibold text-fg-muted">
-              Developer preview · Raspberry Pi 5
+              Developer preview
             </p>
             <h1 className="text-4xl leading-[1.1] font-bold tracking-[-0.035em] text-balance sm:text-6xl">
               A beautifully designed, AI&#8209;native operating system.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 text-pretty text-fg-muted">
               Its own desktop and apps, designed from scratch. AI agents that are part of the system and
-              ask before they act. Built on Linux, written in Rust.
+              ask before they act. For PCs, laptops and the Raspberry Pi. Built on Linux, written in Rust.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#try"
                 className="rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
               >
-                Try it on a Raspberry Pi 5
+                Try the preview
               </a>
               <a
                 href={GITHUB}
@@ -178,33 +196,35 @@ export default function Home() {
         {/* Try it */}
         <section id="try" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-28 sm:px-6">
           <div className="rounded-xl border border-border bg-bg-subtle p-6 sm:p-10">
-            <h2 className="text-3xl font-bold tracking-[-0.025em]">Try it on a Raspberry Pi 5</h2>
+            <h2 className="text-3xl font-bold tracking-[-0.025em]">Try the developer preview</h2>
             <p className="mt-3 max-w-2xl text-fg-muted">
-              It&rsquo;s a developer preview: expect rough edges. Images for PCs are coming.
+              Wixzel OS is for PCs, laptops and the Raspberry Pi. The Pi 5 is the first device it runs on, and
+              more follow as each is tested on real hardware. Expect rough edges.
             </p>
-            <ol className="mt-8 grid gap-6 sm:grid-cols-3">
-              {[
-                ["Download", "Get the latest Pi 5 image and its checksum from GitHub."],
-                ["Flash", "Raspberry Pi Imager → Choose OS → Use custom. Skip its OS customisation."],
-                ["Boot", "Connect a screen, keyboard and mouse. The welcome setup takes it from there."],
-              ].map(([t, b], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-md bg-accent font-mono text-sm text-accent-fg">
-                    {i + 1}
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {devices.map((d) => (
+                <div key={d.name} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
+                  <span
+                    className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      d.ready ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
+                    }`}
+                  >
+                    <span className={`size-1.5 rounded-full ${d.ready ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
+                    {d.ready ? "Available now" : "Coming next"}
                   </span>
-                  <div>
-                    <h3 className="font-bold">{t}</h3>
-                    <p className="mt-1 text-[15px] leading-6 text-fg-muted">{b}</p>
-                  </div>
-                </li>
+                  <h3 className="text-lg font-bold tracking-[-0.01em]">{d.name}</h3>
+                  <p className="text-[15px] leading-6 text-fg-muted">{d.body}</p>
+                  {d.ready && (
+                    <a
+                      href={PI_GUIDE}
+                      className="mt-auto inline-flex self-start rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
+                    >
+                      Install guide
+                    </a>
+                  )}
+                </div>
               ))}
-            </ol>
-            <a
-              href={PI_GUIDE}
-              className="mt-8 inline-flex rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
-            >
-              Read the guide
-            </a>
+            </div>
           </div>
         </section>
       </main>
