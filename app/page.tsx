@@ -131,8 +131,8 @@ export default function Home() {
               A beautifully designed, AI&#8209;native operating system.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 text-pretty text-fg-muted">
-              Its own desktop and apps, designed from scratch. AI agents that are part of the system and
-              ask before they act. For PCs, laptops and the Raspberry Pi. Built on Linux, written in Rust.
+              Its own desktop and apps, with AI agents built into the system. For PCs, laptops and the
+              Raspberry Pi. Open source, built on Linux and written in Rust.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
