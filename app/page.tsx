@@ -1,13 +1,14 @@
+import Gallery from "./gallery";
+
 const GITHUB = "https://github.com/wixzel/wixzel-os";
 const PI_GUIDE = `${GITHUB}#try-it-on-a-raspberry-pi-5`;
 
 /** An OS screen (light theme). */
-function Shot({ name, alt, priority = false }: { name: string; alt: string; priority?: boolean }) {
+function Shot({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
   return (
     <picture>
-      { }
       <img
-        src={`/shots/light-${name}.jpg`}
+        src={src}
         alt={alt}
         width={2048}
         height={1152}
@@ -137,7 +138,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-14 sm:mt-16">
-            <Shot name="desktop" alt="The Wixzel OS desktop with Files and Settings open above the dock" priority />
+            <Shot src="/shots/pi/light/store.jpg" alt="Wixzel OS running on a Raspberry Pi 5, with the Store open on the desktop" priority />
           </div>
         </section>
 
@@ -146,16 +147,16 @@ export default function Home() {
           <div>
             <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">Say what you want done.</h2>
             <p className="mt-4 text-lg leading-7 text-fg-muted">
-              Press Super Space and type, or just talk. Wixzel shows a plan, you OK it once, and every step
-              can be undone for 30 days.
+              Press Super Space and type, or just talk. Ask a question and get an answer, or hand it the
+              job and let it do it for you.
             </p>
           </div>
-          <Shot name="ask" alt="The Ask bar showing a plan to move 12 beach photos into a folder" />
+          <Shot src="/shots/pi/ask-bar-close.jpg" alt="The Ask bar open over the Wixzel OS desktop" />
         </section>
 
         {/* Agents */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-28 sm:px-6 lg:grid-cols-[3fr_2fr]">
-          <Shot name="approval" alt="A system panel asking to allow an agent to delete three files, once" />
+          <Shot src="/shots/light-approval.jpg" alt="A system panel asking to allow an agent to delete three files, once" />
           <div>
             <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">The AI asks. The system decides.</h2>
             <p className="mt-4 text-lg leading-7 text-fg-muted">
@@ -174,7 +175,21 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-10">
-            <Shot name="agents" alt="Settings showing three agents, their permissions and today's activity" />
+            <Shot src="/shots/light-agents.jpg" alt="Settings showing three agents, their permissions and today's activity" />
+          </div>
+        </section>
+
+        {/* Gallery */}
+        <section className="mx-auto max-w-6xl px-4 pt-28 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">Running today, light or dark.</h2>
+            <p className="mt-4 text-lg leading-7 text-fg-muted">
+              Real screenshots from the developer preview on a Raspberry Pi 5. Switch screens, or flip the
+              theme.
+            </p>
+          </div>
+          <div className="mt-8">
+            <Gallery />
           </div>
         </section>
 
@@ -230,7 +245,7 @@ export default function Home() {
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-fg-muted sm:px-6">
-          <p>Screens shown are Wixzel OS designs; the preview on the Pi runs most of them today.</p>
+          <p>Screenshots are from the preview on a Raspberry Pi 5. The approval and agents screens are designs for what&rsquo;s coming.</p>
           <div className="flex gap-5">
             <a href={GITHUB} className="hover:text-fg">GitHub</a>
             <a href="https://wixzel.com" className="hover:text-fg">Wixzel</a>
