@@ -16,7 +16,7 @@ const jetbrains = localFont({
 });
 
 const description =
-  "Wixzel OS is a beautifully designed, AI-native operating system: its own desktop and apps, voice that runs on your machine, and AI agents built into the system that ask before they act. For PCs, laptops and the Raspberry Pi. Open source, written in Rust.";
+  "Wixzel OS is a beautifully designed, AI-native operating system: its own desktop and apps, voice that runs on your machine, and AI agents built into the system. For PCs, laptops and the Raspberry Pi. Open source, built on Linux and written in Rust.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://os.wixzel.com"),
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: "Wixzel OS",
     title: "Wixzel OS: a beautifully designed, AI-native operating system",
     description:
-      "Its own desktop and apps, designed from scratch. AI agents that are part of the system and ask before they act.",
+      "Its own desktop and apps, with AI agents built into the system. For PCs, laptops and the Raspberry Pi.",
     locale: "en_US",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Wixzel OS: its desktop with the Store and Files open" }],
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Wixzel OS: a beautifully designed, AI-native operating system",
     description:
-      "Its own desktop and apps, designed from scratch. AI agents that are part of the system and ask before they act.",
+      "Its own desktop and apps, with AI agents built into the system. For PCs, laptops and the Raspberry Pi.",
     images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },

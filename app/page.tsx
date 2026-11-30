@@ -76,7 +76,7 @@ const jsonLd = {
       name: "Wixzel OS",
       url: "https://os.wixzel.com",
       description:
-        "A beautifully designed, AI-native operating system with its own desktop and apps, local voice, and AI agents that ask before they act.",
+        "A beautifully designed, AI-native operating system with its own desktop and apps, local voice, and AI agents built into the system.",
       applicationCategory: "OperatingSystem",
       operatingSystem: "Raspberry Pi 5, x86-64, ARM64",
       softwareVersion: "Developer preview",
