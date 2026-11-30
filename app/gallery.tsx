@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FULL, Shot, webpSrcSet } from "./shot";
 
 const screens = [
   { id: "desktop", label: "Desktop", alt: "The Wixzel OS desktop with the Store and Files open" },
@@ -16,6 +17,20 @@ type Theme = "light" | "dark";
 export default function Gallery() {
   const [screen, setScreen] = useState(screens[0]);
   const [theme, setTheme] = useState<Theme>("light");
+
+  // Once the page is idle, fetch every other screen at the size this device uses, so switching is instant.
+  useEffect(() => {
+    const warm = () => {
+      for (const t of ["light", "dark"])
+        for (const s of screens) {
+          const img = new Image();
+          img.sizes = FULL;
+          img.srcset = webpSrcSet(`/shots/site/${t}/${s.id}.jpg`);
+        }
+    };
+    const id = "requestIdleCallback" in window ? requestIdleCallback(warm) : setTimeout(warm, 1500);
+    return () => ("cancelIdleCallback" in window ? cancelIdleCallback(id as number) : clearTimeout(id));
+  }, []);
 
   return (
     <div>
@@ -51,18 +66,8 @@ export default function Gallery() {
         </div>
       </div>
       <div className="mt-5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={`${theme}-${screen.id}`}
-          src={`/shots/site/${theme}/${screen.id}.jpg`}
-          alt={`${screen.alt}, ${theme} theme`}
-          width={2048}
-          height={1152}
-          className="block h-auto w-full rounded-lg border border-border shadow-[0_4px_12px_var(--shadow)]"
-        />
+        <Shot key={`${theme}-${screen.id}`} src={`/shots/site/${theme}/${screen.id}.jpg`} alt={`${screen.alt}, ${theme} theme`} />
       </div>
-      {/* Warm the cache for the other theme of this screen. */}
-      <link rel="prefetch" href={`/shots/site/${theme === "light" ? "dark" : "light"}/${screen.id}.jpg`} />
     </div>
   );
 }

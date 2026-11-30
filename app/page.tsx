@@ -1,24 +1,8 @@
 import Gallery from "./gallery";
+import { Shot } from "./shot";
 
 const GITHUB = "https://github.com/wixzel/wixzel-os";
 const PI_GUIDE = `${GITHUB}#try-it-on-a-raspberry-pi-5`;
-
-/** An OS screen (light theme). */
-function Shot({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <picture>
-      <img
-        src={src}
-        alt={alt}
-        width={2048}
-        height={1152}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        className="block h-auto w-full rounded-lg border border-border shadow-[0_4px_12px_var(--shadow)]"
-      />
-    </picture>
-  );
-}
 
 function Status({ ready }: { ready: boolean }) {
   return (
@@ -151,12 +135,12 @@ export default function Home() {
               job and let it do it for you.
             </p>
           </div>
-          <Shot src="/shots/site/light/ask.jpg" alt="The Ask bar open over the Wixzel OS desktop" />
+          <Shot sizes="(min-width: 1024px) 640px, calc(100vw - 32px)" src="/shots/site/light/ask.jpg" alt="The Ask bar open over the Wixzel OS desktop" />
         </section>
 
         {/* Agents */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-28 sm:px-6 lg:grid-cols-[3fr_2fr]">
-          <Shot src="/shots/light-approval.jpg" alt="A system panel asking to allow an agent to delete three files, once" />
+          <Shot sizes="(min-width: 1024px) 640px, calc(100vw - 32px)" src="/shots/light-approval.jpg" alt="A system panel asking to allow an agent to delete three files, once" />
           <div>
             <h2 className="text-3xl font-bold tracking-[-0.025em] text-balance">The AI asks. The system decides.</h2>
             <p className="mt-4 text-lg leading-7 text-fg-muted">
