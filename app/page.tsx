@@ -1,8 +1,8 @@
 import Gallery from "./gallery";
 import { Shot } from "./shot";
+import { SiteFooter, SiteHeader } from "./chrome";
+import { GITHUB } from "./downloads";
 
-const GITHUB = "https://github.com/wixzel/wixzel-os";
-const PI_GUIDE = `${GITHUB}#try-it-on-a-raspberry-pi-5`;
 
 function Status({ ready }: { ready: boolean }) {
   return (
@@ -52,19 +52,25 @@ const features = [
 
 const devices = [
   {
+    id: "raspberry-pi-5",
     name: "Raspberry Pi 5",
-    body: "Download the image, flash it with Raspberry Pi Imager and boot. The welcome setup takes it from there.",
-    ready: true,
+    body: "Flash the image to an SD card with Raspberry Pi Imager and start the Pi. The welcome setup takes it from there.",
+    status: "Runs on a Pi 5",
+    hardware: true,
   },
   {
+    id: "pc",
     name: "PCs and laptops",
-    body: "Intel and AMD machines. The image already builds; it ships once it's tested on real hardware.",
-    ready: false,
+    body: "Intel and AMD machines. Write the image to a USB stick and start from it; your PC's own disk stays as it is.",
+    status: "Tested on one laptop",
+    hardware: true,
   },
   {
-    name: "ARM PCs",
-    body: "Other 64-bit ARM computers. The image builds today and is waiting on hardware tests.",
-    ready: false,
+    id: "arm",
+    name: "ARM",
+    body: "64-bit ARM computers. For now a virtual machine disk, tested on an Apple silicon Mac; a stick image comes next.",
+    status: "Virtual machine only",
+    hardware: false,
   },
 ];
 
@@ -99,26 +105,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="sticky top-0 z-10 border-b border-border bg-[var(--frost-veil)] backdrop-blur-md">
-        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wixzel-mark.svg" alt="" width={22} height={22} />
-            Wixzel OS
-          </a>
-          <div className="flex items-center gap-1 text-sm font-semibold">
-            <a href={GITHUB} className="rounded-sm px-3 py-2 text-fg-muted transition-colors hover:text-fg">
-              GitHub
-            </a>
-            <a
-              href="#try"
-              className="rounded-sm bg-accent px-3 py-2 text-accent-fg transition-colors hover:bg-accent-hover"
-            >
-              Try it
-            </a>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* Hero */}
@@ -224,30 +211,28 @@ export default function Home() {
           <div className="rounded-xl border border-border bg-bg-subtle p-6 sm:p-10">
             <h2 className="text-3xl font-bold tracking-[-0.025em]">Try the developer preview</h2>
             <p className="mt-3 max-w-2xl text-fg-muted">
-              Wixzel OS is for PCs, laptops and the Raspberry Pi. The Pi 5 is the first device it runs on, and
-              more follow as each is tested on real hardware. Expect rough edges.
+              Wixzel OS is for PCs, laptops and the Raspberry Pi. Each device is marked with where it has
+              actually been tested. Expect rough edges.
             </p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {devices.map((d) => (
                 <div key={d.name} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
                   <span
                     className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      d.ready ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
+                      d.hardware ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
                     }`}
                   >
-                    <span className={`size-1.5 rounded-full ${d.ready ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
-                    {d.ready ? "Available now" : "Coming next"}
+                    <span className={`size-1.5 rounded-full ${d.hardware ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
+                    {d.status}
                   </span>
                   <h3 className="text-lg font-bold tracking-[-0.01em]">{d.name}</h3>
                   <p className="text-[15px] leading-6 text-fg-muted">{d.body}</p>
-                  {d.ready && (
-                    <a
-                      href={PI_GUIDE}
-                      className="mt-auto inline-flex self-start rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
-                    >
-                      Install guide
-                    </a>
-                  )}
+                  <a
+                    href={`/download#${d.id}`}
+                    className="mt-auto inline-flex self-start rounded-sm bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
+                  >
+                    Download and install
+                  </a>
                 </div>
               ))}
             </div>
@@ -255,15 +240,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-fg-muted sm:px-6">
-          <p>Screens shown are Wixzel OS designs, based on the preview running on a Raspberry Pi 5.</p>
-          <div className="flex gap-5">
-            <a href={GITHUB} className="hover:text-fg">GitHub</a>
-            <a href="https://wixzel.com" className="hover:text-fg">Wixzel</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter note="Screens shown are Wixzel OS designs, based on the preview running on a Raspberry Pi 5." />
     </div>
   );
 }
