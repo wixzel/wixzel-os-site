@@ -2,10 +2,10 @@
  * The release the Download page points at. Files live on GitHub Releases
  * (wixzel/wixzel-os), named the way the CI `release` job names them.
  *
- * PLACEHOLDER: no version release exists yet. While `published` is false the
- * page says so and every download button is switched off. When the release
- * is out: set `tag`, set `published: true`, and fill in each file's `sha256`
- * and `size` from the release's `.sha256` files.
+ * v0.1.0-preview.1 is published (a pre-release with the Pi image only). For
+ * a new release: set `tag`, and fill in each file's `sha256` and `size` from
+ * the release's `.sha256` files. `published: false` switches every download
+ * button off and shows a "not published yet" notice.
  *
  * PLACEHOLDER: the x86-64 and arm64 installer ISOs don't exist yet (being
  * planned in ai-native-os). Their entries have `ready: false`, so the page
@@ -16,7 +16,7 @@
  */
 export const RELEASE = {
   tag: "v0.1.0-preview.1",
-  published: false,
+  published: true,
 };
 
 const REPO = "https://github.com/wixzel/wixzel-os";
@@ -67,6 +67,8 @@ export const downloads: Download[] = [
     machines: "For the Raspberry Pi 5. Write the image to an SD card and start the Pi.",
     file: file("wixzel-os-rpi5", "img.xz"),
     kind: "SD card image",
+    size: "588 MB",
+    sha256: "974fa9997c2b70210af59eb0a2029dda8625bd7a589417a5fefb88c9da070742",
     ready: true,
     status: "Image ready",
   },
