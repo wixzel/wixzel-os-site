@@ -190,7 +190,8 @@ export default function DownloadPage() {
               Download Wixzel OS
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-7 text-pretty text-fg-muted">
-              On a PC: download the installer, write it to a USB stick, start from it and answer a few questions.
+              On a PC: download the installer, write it to a USB stick, start from it and install, beside Windows or
+              on its own.
               On a Raspberry Pi 5: write the image to an SD card and start the Pi. This is an early preview: expect
               rough edges.
             </p>
@@ -250,15 +251,15 @@ export default function DownloadPage() {
           >
             <Note>
               The installer is being built. These steps show how installing will work, and they&rsquo;ll be checked
-              against the real installer before it&rsquo;s released. Wixzel itself already starts on a Surface
+              against the real installer before it&rsquo;s released. Wixzel OS itself already starts on a Surface
               Laptop 2 (x86-64) and in an ARM virtual machine.
             </Note>
             <Need
               items={[
                 "A 64-bit PC or laptop with UEFI: Intel or AMD (x86-64), or ARM (arm64)",
                 "A USB stick. Everything on it is erased",
-                "A disk for Wixzel. Installing erases the disk you pick, so back it up first",
-                "balenaEtcher, Rufus (Windows) or Caligula (Linux)",
+                "Room for Wixzel OS: about 32 GB of free space beside Windows, or a disk you can erase",
+                "balenaEtcher, Rufus, Ventoy or dd to write the stick",
                 "If the PC has Windows with BitLocker: its recovery key",
                 "A wired keyboard and mouse, in case the built-in ones don't work yet",
               ]}
@@ -277,9 +278,10 @@ export default function DownloadPage() {
                 <p>
                   Open <a href="https://etcher.balena.io">balenaEtcher</a>, choose <strong>Flash from file</strong>,
                   pick the ISO, then the stick, then <strong>Flash</strong>. On Windows you can use{" "}
-                  <a href="https://rufus.ie">Rufus</a> instead, and on Linux{" "}
-                  <a href="https://github.com/ifd3f/caligula">Caligula</a> or <code className={mono}>dd</code> (with{" "}
-                  <code className={mono}>/dev/sdX</code> as the stick; check it first):
+                  <a href="https://rufus.ie">Rufus</a> instead. If your stick already has{" "}
+                  <a href="https://www.ventoy.net">Ventoy</a>, copy the ISO onto it. On Linux you can also use{" "}
+                  <code className={mono}>dd</code> (with <code className={mono}>/dev/sdX</code> as the stick; check it
+                  first):
                 </p>
                 <Code>{`sudo dd if=${pc.file} of=/dev/sdX bs=4M conv=fsync status=progress`}</Code>
               </Step>
@@ -300,23 +302,46 @@ export default function DownloadPage() {
                   </p>
                 </Note>
               </Step>
-              <Step n={4} title="Start the PC from the stick">
+              <Step n={4} title="Start from the stick">
                 <p>
                   Plug in the stick and turn the PC on while pressing its boot menu key, then pick the USB stick.
                   The key is often F12, F11, F10, F9 or Esc. On a Surface, hold <strong>Volume down</strong> while
                   you press Power.
                 </p>
-              </Step>
-              <Step n={5} title="Install">
-                <p>
-                  Answer a few questions, such as your language, keyboard and the disk to install on. The installer
-                  erases that disk and installs Wixzel on it.
+                <p className="mt-2">
+                  The stick starts Wixzel OS itself. Its first page offers <strong>Try Wixzel OS</strong>, which runs
+                  from the stick and keeps nothing when you shut down, or <strong>Install on this computer</strong>.
                 </p>
               </Step>
-              <Step n={6} title="Restart into Wixzel">
+              <Step n={5} title="Choose where it goes">
+                <p>Pick the disk, then one of:</p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  <li>
+                    <strong>Beside Windows</strong>: uses the disk&rsquo;s free space and keeps Windows and its files.
+                    Each time the PC starts, you choose Windows or Wixzel OS. Needs about 32 GB free.
+                  </li>
+                  <li>
+                    <strong>Erase this disk</strong>: everything on it is replaced by Wixzel OS. Back it up first.
+                  </li>
+                </ul>
+                <Note>
+                  The installer doesn&rsquo;t shrink Windows. If there isn&rsquo;t enough free space, make room in
+                  Windows first: open <strong className="text-fg">Disk Management</strong>, right-click the Windows
+                  partition and choose <strong className="text-fg">Shrink Volume</strong>. Have your BitLocker
+                  recovery key at hand.
+                </Note>
+              </Step>
+              <Step n={6} title="Lock the disk">
                 <p>
-                  Take out the stick and restart. Wixzel starts from the disk, and the welcome setup takes it from
-                  there.
+                  <strong>Lock the disk</strong> is on by default, so your files can&rsquo;t be read if the PC is lost
+                  or stolen. The disk unlocks with the PC&rsquo;s security chip (TPM) when it starts, or with a
+                  passphrase you choose if the PC has no TPM.
+                </p>
+              </Step>
+              <Step n={7} title="Install, then restart">
+                <p>
+                  Confirm, and the installer copies Wixzel OS to the disk (about 10 minutes). Take out the stick and
+                  restart. The welcome setup then asks for your language, Wi-Fi and your account.
                 </p>
               </Step>
             </Steps>
@@ -350,8 +375,12 @@ export default function DownloadPage() {
                 </p>
                 <p className="mt-2">
                   When Imager offers <strong>OS customisation</strong>, choose <strong>No</strong>: it&rsquo;s for
-                  Raspberry Pi OS. Wixzel sets itself up on first start.
+                  Raspberry Pi OS. Wixzel OS sets itself up on first start.
                 </p>
+                <Note>
+                  Coming later: Wixzel OS listed in Raspberry Pi Imager itself, so you can pick it there without
+                  downloading the image first.
+                </Note>
               </Step>
               <Step n={3} title="Start the Pi">
                 <p>
@@ -373,7 +402,7 @@ export default function DownloadPage() {
             <h3 className="text-2xl font-bold tracking-[-0.02em]">Good to know</h3>
             <ul className="mt-6 grid max-w-3xl gap-3 text-[15px] leading-6 text-fg-muted">
               <li>
-                Wixzel is built on Fedora Linux, so some boot screens may still say &ldquo;Fedora&rdquo;. Our own name
+                Wixzel OS is built on Fedora Linux, so some boot screens may still say &ldquo;Fedora&rdquo;. Our own name
                 there comes later.
               </li>
               <li>

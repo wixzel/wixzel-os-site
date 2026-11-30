@@ -61,7 +61,7 @@ const devices = [
   {
     id: "install-pc",
     name: "ARM PCs",
-    body: "64-bit ARM computers, installed the same way. So far Wixzel has run on ARM in a virtual machine.",
+    body: "64-bit ARM computers, installed the same way. So far Wixzel OS has run on ARM in a virtual machine.",
     status: "Installer in progress",
     hardware: false,
   },
