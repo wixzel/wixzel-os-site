@@ -1,11 +1,10 @@
 const GITHUB = "https://github.com/wixzel/wixzel-os";
 const PI_GUIDE = `${GITHUB}#try-it-on-a-raspberry-pi-5`;
 
-/** An OS screen that follows the visitor's light or dark setting. */
+/** An OS screen (light theme). */
 function Shot({ name, alt, priority = false }: { name: string; alt: string; priority?: boolean }) {
   return (
     <picture>
-      <source srcSet={`/shots/dark-${name}.jpg`} media="(prefers-color-scheme: dark)" />
       { }
       <img
         src={`/shots/light-${name}.jpg`}
@@ -91,7 +90,7 @@ export default function Home() {
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wixzel-mark.svg" alt="" width={22} height={22} className="dark:invert" />
+            <img src="/brand/wixzel-mark.svg" alt="" width={22} height={22} />
             Wixzel OS
           </a>
           <div className="flex items-center gap-1 text-sm font-semibold">

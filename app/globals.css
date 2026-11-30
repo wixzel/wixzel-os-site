@@ -25,31 +25,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0d0e;
-    --bg-subtle: #161617;
-    --bg-muted: #222224;
-    --card: #1b1b1d;
-    --surface: #1b1b1d;
-    --border: #262628;
-    --border-strong: #3a3a3d;
-    --fg: #f2f2f3;
-    --fg-muted: #a2a2a8;
-    --fg-subtle: #85858c;
-    --accent: #f2f3f5;
-    --accent-hover: #ffffff;
-    --accent-fg: #0d0d0e;
-    --accent-subtle: #252526;
-    --info: #93b4fb;
-    --success: #22c55e;
-    --shadow: #00000061;
-    --frost-veil: #080809c7;
-    --panel: #101011e6;
-    color-scheme: dark;
-  }
-}
-
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
