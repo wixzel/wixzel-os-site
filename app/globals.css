@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
+/* Wixzel OS design tokens, copied from wixzel/wixzel-os `design/tokens.json`
+   (Frost, ADR-0016). Keep them in step with that file. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #ffffff;
+  --bg-subtle: #f3f6fb;
+  --bg-muted: #e6ecf5;
+  --card: #f3f6fb;
+  --surface: #ffffff;
+  --border: #e3e9f2;
+  --border-strong: #c3ccda;
+  --fg: #121826;
+  --fg-muted: #5d6880;
+  --fg-subtle: #6b758c;
+  --accent: #111318;
+  --accent-hover: #2a2d35;
+  --accent-fg: #ffffff;
+  --accent-subtle: #edeef1;
+  --info: #2563eb;
+  --success: #15803d;
+  --shadow: #0a1e4629;
+  --frost-veil: #f0f5fcc7;
+  --panel: #f0f4fbdb;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0d0d0e;
+    --bg-subtle: #161617;
+    --bg-muted: #222224;
+    --card: #1b1b1d;
+    --surface: #1b1b1d;
+    --border: #262628;
+    --border-strong: #3a3a3d;
+    --fg: #f2f2f3;
+    --fg-muted: #a2a2a8;
+    --fg-subtle: #85858c;
+    --accent: #f2f3f5;
+    --accent-hover: #ffffff;
+    --accent-fg: #0d0d0e;
+    --accent-subtle: #252526;
+    --info: #93b4fb;
+    --success: #22c55e;
+    --shadow: #00000061;
+    --frost-veil: #080809c7;
+    --panel: #101011e6;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-muted: var(--bg-muted);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-subtle: var(--accent-subtle);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  /* Frost radii: controls 5, cards 6, windows 8, big panels 10. */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
