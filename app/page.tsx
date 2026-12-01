@@ -3,6 +3,7 @@ import { Shot } from "./shot";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { GITHUB, downloads } from "./downloads";
 import { DownloadButton } from "./download-button";
+import { Copy } from "./download/copy";
 
 
 function Status({ ready }: { ready: boolean }) {
@@ -208,8 +209,7 @@ export default function Home() {
           <div className="rounded-xl border border-border bg-bg-subtle p-6 sm:p-10">
             <h2 className="text-3xl font-bold tracking-[-0.025em]">Try the developer preview</h2>
             <p className="mt-3 max-w-2xl text-fg-muted">
-              Wixzel OS is for PCs, laptops and the Raspberry Pi. Each device is marked with what&rsquo;s
-              ready. Expect rough edges.
+              Wixzel OS is for PCs, laptops and the Raspberry Pi. Expect rough edges.
             </p>
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {devices.map(({ id, guide, body, d }) => (
@@ -225,6 +225,14 @@ export default function Home() {
                       How to install &rarr;
                     </a>
                   </div>
+                  {d.ready && d.sha256 && (
+                    <div className="flex items-start gap-2">
+                      <code className="min-w-0 font-mono text-xs leading-5 break-all text-fg-muted">
+                        SHA-256 {d.sha256}
+                      </code>
+                      <Copy text={d.sha256} />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
