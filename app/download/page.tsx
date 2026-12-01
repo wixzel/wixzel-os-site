@@ -23,21 +23,6 @@ const pi = byId("raspberry-pi-5");
 
 const mono = "font-mono text-[13px] text-fg";
 
-function Pill({ hardware, children }: { hardware: boolean; children: React.ReactNode }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        hardware ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
-      }`}
-    >
-      <span className={`size-1.5 rounded-full ${hardware ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
-      {children}
-    </span>
-  );
-}
-
-const Badge = ({ d }: { d: Download }) => <Pill hardware={d.ready}>{d.status}</Pill>;
-
 function Checksum({ d }: { d: Download }) {
   if (!d.ready) return null;
   if (d.sha256) {
@@ -199,7 +184,6 @@ export default function DownloadPage() {
           <div className="grid gap-4 lg:grid-cols-3">
             {downloads.map((d) => (
               <div key={d.id} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
-                <Badge d={d} />
                 <h2 className="text-lg font-bold tracking-[-0.01em]">{d.name}</h2>
                 <p className="text-[15px] leading-6 text-fg-muted">{d.machines}</p>
                 <p className="font-mono text-xs leading-5 break-all text-fg-subtle">
@@ -227,7 +211,7 @@ export default function DownloadPage() {
           <Section
             id="install-pc"
             title="Install on a PC or laptop"
-            badge={<Badge d={pc} />}
+            badge={null}
           >
             <Note>
               This is the first release of the installer. The Intel and AMD installer has been tested in a virtual
@@ -328,7 +312,7 @@ export default function DownloadPage() {
           </Section>
 
           {/* Raspberry Pi 5 */}
-          <Section id={pi.id} title="Install on a Raspberry Pi 5" badge={<Badge d={pi} />}>
+          <Section id={pi.id} title="Install on a Raspberry Pi 5" badge={null}>
             <Need
               items={[
                 "A Raspberry Pi 5 and its power supply",

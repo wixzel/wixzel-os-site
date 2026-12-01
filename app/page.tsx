@@ -214,14 +214,6 @@ export default function Home() {
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {devices.map(({ id, guide, body, d }) => (
                 <div key={id} className="flex flex-col gap-3 rounded-lg border border-border bg-bg p-6">
-                  <span
-                    className={`inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      d.ready ? "bg-accent-subtle text-fg" : "border border-border text-fg-muted"
-                    }`}
-                  >
-                    <span className={`size-1.5 rounded-full ${d.ready ? "bg-[var(--success)]" : "bg-fg-subtle"}`} />
-                    {d.status}
-                  </span>
                   <h3 className="text-lg font-bold tracking-[-0.01em]">{d.name}</h3>
                   <p className="text-[15px] leading-6 text-fg-muted">{body}</p>
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
