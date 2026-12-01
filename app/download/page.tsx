@@ -227,11 +227,12 @@ export default function DownloadPage() {
           <Section
             id="install-pc"
             title="Install on a PC or laptop"
-            badge={<Pill hardware={false}>Installer in progress</Pill>}
+            badge={<Badge d={pc} />}
           >
             <Note>
-              The installer is being built. These steps show how installing will work, and they&rsquo;ll be checked
-              against the real installer before it&rsquo;s released.
+              This is the first release of the installer. The Intel and AMD installer has been tested in a virtual
+              machine, installing both beside Windows and to a whole disk, but not yet on many real PCs; the ARM one
+              hasn&rsquo;t been tested yet. Back up anything you care about before installing.
             </Note>
             <Need
               items={[

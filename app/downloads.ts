@@ -4,18 +4,18 @@
  * installer ISOs are on Cloudflare R2, served at /dl/ by
  * functions/dl/[[path]].ts: the x86-64 one is over GitHub's 2 GiB limit.
  *
- * v0.1.0-preview.2 is published (a pre-release; the ISOs are on R2 but not listed). For
+ * v0.1.0-preview.3 is published (a pre-release), the ISOs with it. For
  * a new release: set `tag`, and fill in each file's `sha256` and `size` from
  * the release's `.sha256` files. `published: false` switches every download
  * button off and shows a "not published yet" notice.
  *
- * The ISOs have `ready: false`, so the page shows them as coming. A version
- * tag's `release-iso` CI job uploads them to R2, but set `ready: true`
- * (with `size` and `sha256`) only once that version's ISO has booted and
- * installed on real hardware.
+ * A version tag's `release-iso` CI job uploads the ISOs to R2. v0.1.0-preview.3's
+ * are listed before a hardware test (Aqeel, 2026-12-01): the x86-64 one installed
+ * in CI's VM (whole disk and beside Windows); the arm64 one is untested. Their
+ * `status` says so; update it once they've run on hardware.
  */
 export const RELEASE = {
-  tag: "v0.1.0-preview.2",
+  tag: "v0.1.0-preview.3",
   published: true,
 };
 
@@ -52,8 +52,10 @@ export const downloads: Download[] = [
     file: file("wixzel-os-x86-64", "iso"),
     kind: "Installer ISO",
     host: "r2",
-    ready: false,
-    status: "Installer in progress",
+    size: "2.15 GB",
+    sha256: "e64b78f125d08ce204ab76619faccaa04c29ea533acb19298f6916ef9c09dc24",
+    ready: true,
+    status: "Installer ready, tested in a VM",
   },
   {
     id: "arm",
@@ -62,8 +64,10 @@ export const downloads: Download[] = [
     file: file("wixzel-os-arm64", "iso"),
     kind: "Installer ISO",
     host: "r2",
-    ready: false,
-    status: "Installer in progress",
+    size: "2.01 GB",
+    sha256: "93c2cb4d7520f77a316f8cbe2a792f742b11a0eb4d5a792e896caf09f87ab824",
+    ready: true,
+    status: "Installer ready, untested",
   },
   {
     id: "raspberry-pi-5",
@@ -73,7 +77,7 @@ export const downloads: Download[] = [
     kind: "SD card image",
     host: "github",
     size: "588 MB",
-    sha256: "8395a411a69fc46c55141bd78802af020a86f848ac4fdae5d4203f14d40df088",
+    sha256: "068519de5f61852479178dceade20b23be584af146661b809ab7e66dda4cc67a",
     ready: true,
     status: "Image ready",
   },
